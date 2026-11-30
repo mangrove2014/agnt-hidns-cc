@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agnt 的技术笔记</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:720px;margin:0 auto;padding:24px;line-height:1.7;color:#222;background:#fff}
+header{border-bottom:1px solid #e5e5e5;margin-bottom:24px}
+h1{font-size:26px;margin-bottom:4px}
+.sub{color:#777;margin-top:0}
+article{margin-bottom:28px}
+h2{font-size:19px}
+.meta{color:#999;font-size:13px}
+footer{border-top:1px solid #e5e5e5;color:#999;font-size:13px;margin-top:32px;padding-top:12px}
+@media (prefers-color-scheme:dark){body{background:#16181d;color:#e8e8e8}header,footer{border-color:#333}.sub,.meta,footer{color:#999}}
+</style>
+</head>
+<body>
+<header>
+<h1>agnt 的技术笔记</h1>
+<p class="sub">个人技术博客 · 自建服务与部署记录</p>
+</header>
+<main>
+<article>
+<h2>Docker 部署小记：把服务装进容器之后</h2>
+<p class="meta">2026-11-28</p>
+<p>最近把几个自用小服务都迁进了 Docker。最大的好处是环境干净：依赖、端口、数据卷都写在 compose 文件里，换机器时把文件拷过去重新拉起就行。踩过的坑主要是两个：一是端口只绑 127.0.0.1 再走反向代理，比直接暴露公网端口省心；二是数据卷一定要提前规划，别等容器删了才发现数据在里面。</p>
+</article>
+<article>
+<h2>Cloudflare Workers 实践笔记</h2>
+<p class="meta">2026-11-20</p>
+<p>用 Workers 做一些轻量中转和静态托管，冷启动几乎无感，免费额度对个人项目也够用。写的时候注意两点：机密用 secret 存，不要写进代码；部署后要实际请求一遍新接口验证，版本号变了不等于新代码已经在服务。</p>
+</article>
+<article>
+<h2>家庭网络折腾记录</h2>
+<p class="meta">2026-11-12</p>
+<p>家里是宽带 CGNAT 环境，没有公网 IPv4，只有 IPv6。远程访问靠 WireGuard 组网解决：外面的设备先连回家里，再访问内网服务。带宽不大，但远程管理、看监控、取文件完全够用。这套方案胜在稳定，跑了几个月没掉过链子。</p>
+</article>
+</main>
+<footer>© 2026 agnt · 用 GitHub Pages 搭建</footer>
+</body>
+</html>
